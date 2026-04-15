@@ -1,0 +1,651 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .lp {
+    font-family: 'DM Sans', sans-serif;
+    background: #0d1a12;
+    color: #f0ede6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    padding: 60px 24px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #0d1a12 0%, #152b1c 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(167,210,140,0.12);
+    border: 1px solid rgba(167,210,140,0.25);
+    color: #a7d28c;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f0ede6;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span { color: #a7d28c; }
+
+  .hero p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(240,237,230,0.65);
+    max-width: 420px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .cta-main {
+    display: inline-block;
+    background: #a7d28c;
+    color: #0d1a12;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 32px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cta-main:hover { background: #bce0a5; }
+
+  .trust {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .trust span {
+    font-size: 12px;
+    color: rgba(240,237,230,0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trust span::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a7d28c;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a7d28c;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    text-align: center;
+    color: #f0ede6;
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(240,237,230,0.5);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  /* MOCKUP SECTION */
+  .mockups-section {
+    padding: 56px 24px;
+    background: #0f2116;
+  }
+
+  .mockups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .mockup-card {
+    background: #152b1c;
+    border: 1px solid rgba(167,210,140,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .mockup-card:hover { border-color: rgba(167,210,140,0.3); }
+
+  .mockup-visual {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #1a3522;
+  }
+
+  .balcony-scene {
+    width: 100%;
+    height: 100%;
+  }
+
+  .mockup-info {
+    padding: 16px 18px;
+  }
+  .mockup-size {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #f0ede6;
+    margin-bottom: 4px;
+  }
+  .mockup-desc {
+    font-size: 12px;
+    color: rgba(240,237,230,0.45);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* PRICING SECTION */
+  .pricing-section {
+    padding: 56px 24px;
+    background: #0d1a12;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    background: #152b1c;
+    border: 1px solid rgba(167,210,140,0.1);
+    border-radius: 12px;
+    padding: 28px 22px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .price-card:hover {
+    border-color: rgba(167,210,140,0.25);
+    transform: translateY(-2px);
+  }
+  .price-card.featured {
+    border-color: rgba(167,210,140,0.4);
+    background: #1a3522;
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a7d28c;
+    color: #0d1a12;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .price-size {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #f0ede6;
+    margin-bottom: 4px;
+  }
+  .price-ideal {
+    font-size: 12px;
+    color: rgba(240,237,230,0.4);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .price-amount {
+    font-size: 32px;
+    font-weight: 500;
+    color: #a7d28c;
+    margin-bottom: 2px;
+  }
+  .price-deposit {
+    font-size: 12px;
+    color: rgba(240,237,230,0.4);
+    margin-bottom: 20px;
+  }
+  .price-features {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .price-features li {
+    font-size: 13px;
+    color: rgba(240,237,230,0.6);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+    font-weight: 300;
+  }
+  .price-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #a7d28c;
+  }
+
+  .price-cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid rgba(167,210,140,0.35);
+    background: transparent;
+    color: #a7d28c;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .price-cta:hover, .featured .price-cta {
+    background: #a7d28c;
+    color: #0d1a12;
+    border-color: #a7d28c;
+  }
+
+  /* HOW IT WORKS */
+  .how-section {
+    padding: 56px 24px;
+    background: #0f2116;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .step {
+    text-align: center;
+  }
+
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(167,210,140,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #a7d28c;
+    margin: 0 auto 14px;
+  }
+  .step h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f0ede6;
+    margin-bottom: 6px;
+  }
+  .step p {
+    font-size: 12px;
+    color: rgba(240,237,230,0.45);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  /* DEPOSIT CTA SECTION */
+  .deposit-section {
+    padding: 60px 24px;
+    background: #0d1a12;
+    text-align: center;
+    border-top: 1px solid rgba(167,210,140,0.08);
+  }
+
+  .deposit-box {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .deposit-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    color: #f0ede6;
+    margin-bottom: 12px;
+  }
+
+  .deposit-box p {
+    font-size: 14px;
+    color: rgba(240,237,230,0.5);
+    font-weight: 300;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .deposit-amount {
+    background: rgba(167,210,140,0.07);
+    border: 1px solid rgba(167,210,140,0.15);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .deposit-amount .big {
+    font-size: 36px;
+    font-weight: 500;
+    color: #a7d28c;
+  }
+  .deposit-amount .small {
+    font-size: 13px;
+    color: rgba(240,237,230,0.4);
+    margin-top: 4px;
+  }
+
+  .cta-final {
+    display: inline-block;
+    background: #a7d28c;
+    color: #0d1a12;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 16px 40px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+    max-width: 360px;
+  }
+  .cta-final:hover { background: #bce0a5; }
+
+  .guarantee {
+    margin-top: 16px;
+    font-size: 12px;
+    color: rgba(240,237,230,0.3);
+    font-weight: 300;
+  }
+
+  footer {
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(240,237,230,0.2);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+</style>
+
+<div class="lp">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Nairobi's Balcony Shade Specialists</div>
+    <h1>Block the Sun.<br><span>Keep the View.</span></h1>
+    <p>Premium outdoor shade sails for balconies. Installed in a day, built to last the season.</p>
+    <a href="#deposit" class="cta-main">Secure Your Spot — Deposit from KES 2,500</a>
+    <div class="trust">
+      <span>3 sizes available</span>
+      <span>Professional install</span>
+      <span>Weather-resistant fabric</span>
+    </div>
+  </section>
+
+  <!-- MOCKUPS -->
+  <section class="mockups-section">
+    <p class="section-label">Product Showcase</p>
+    <h2 class="section-title">See it on a real balcony</h2>
+    <p class="section-sub">Each shade is custom-fitted to your space.</p>
+
+    <div class="mockups-grid">
+
+      <!-- 4ft -->
+      <div class="mockup-card">
+        <div class="mockup-visual">
+          <svg class="balcony-scene" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky -->
+            <rect width="280" height="200" fill="#1a3d28"/>
+            <!-- Far buildings -->
+            <rect x="0" y="80" width="40" height="120" fill="#0f2318" opacity="0.7"/>
+            <rect x="35" y="95" width="30" height="105" fill="#0d1f15" opacity="0.7"/>
+            <rect x="220" y="70" width="60" height="130" fill="#0f2318" opacity="0.6"/>
+            <!-- Balcony floor -->
+            <rect x="0" y="160" width="280" height="40" fill="#1e1408"/>
+            <rect x="0" y="155" width="280" height="8" fill="#2a1c0a"/>
+            <!-- Railing posts -->
+            <rect x="10" y="100" width="4" height="58" fill="#3a2a10" rx="1"/>
+            <rect x="266" y="100" width="4" height="58" fill="#3a2a10" rx="1"/>
+            <!-- Railing horizontal -->
+            <rect x="10" y="100" width="260" height="5" fill="#4a3818" rx="2"/>
+            <rect x="10" y="122" width="260" height="3" fill="#4a3818" rx="1" opacity="0.6"/>
+            <!-- Shade sail - compact 4ft -->
+            <polygon points="60,30 220,30 200,90 80,90" fill="#a7d28c" opacity="0.88"/>
+            <polygon points="60,30 220,30 200,90 80,90" fill="none" stroke="#7ab85e" stroke-width="1.5"/>
+            <!-- Shade tension lines -->
+            <line x1="60" y1="30" x2="15" y2="105" stroke="#7ab85e" stroke-width="1" opacity="0.5"/>
+            <line x1="220" y1="30" x2="265" y2="105" stroke="#7ab85e" stroke-width="1" opacity="0.5"/>
+            <!-- Wall mount point -->
+            <circle cx="140" cy="18" r="4" fill="#4a3818"/>
+            <line x1="140" y1="18" x2="140" y2="30" stroke="#7ab85e" stroke-width="1.5" opacity="0.7"/>
+            <!-- Plant -->
+            <rect x="220" y="130" width="16" height="25" fill="#2a1c0a" rx="2"/>
+            <ellipse cx="228" cy="128" rx="14" ry="10" fill="#1a5c2a"/>
+            <ellipse cx="221" cy="122" rx="10" ry="7" fill="#1e6b30"/>
+          </svg>
+        </div>
+        <div class="mockup-info">
+          <div class="mockup-size">4ft Shade Sail</div>
+          <div class="mockup-desc">Ideal for small balconies &amp; compact outdoor corners. Up to 4m² coverage.</div>
+        </div>
+      </div>
+
+      <!-- 6ft -->
+      <div class="mockup-card">
+        <div class="mockup-visual">
+          <svg class="balcony-scene" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="200" fill="#1a3d28"/>
+            <rect x="0" y="85" width="35" height="115" fill="#0f2318" opacity="0.7"/>
+            <rect x="240" y="75" width="40" height="125" fill="#0f2318" opacity="0.6"/>
+            <rect x="0" y="160" width="280" height="40" fill="#1e1408"/>
+            <rect x="0" y="155" width="280" height="8" fill="#2a1c0a"/>
+            <rect x="10" y="100" width="4" height="58" fill="#3a2a10" rx="1"/>
+            <rect x="266" y="100" width="4" height="58" fill="#3a2a10" rx="1"/>
+            <rect x="10" y="100" width="260" height="5" fill="#4a3818" rx="2"/>
+            <rect x="10" y="122" width="260" height="3" fill="#4a3818" rx="1" opacity="0.6"/>
+            <!-- Wider shade sail 6ft -->
+            <polygon points="30,22 250,22 235,92 45,92" fill="#a7d28c" opacity="0.88"/>
+            <polygon points="30,22 250,22 235,92 45,92" fill="none" stroke="#7ab85e" stroke-width="1.5"/>
+            <line x1="30" y1="22" x2="12" y2="103" stroke="#7ab85e" stroke-width="1" opacity="0.5"/>
+            <line x1="250" y1="22" x2="268" y2="103" stroke="#7ab85e" stroke-width="1" opacity="0.5"/>
+            <circle cx="140" cy="12" r="4" fill="#4a3818"/>
+            <line x1="140" y1="12" x2="140" y2="22" stroke="#7ab85e" stroke-width="1.5" opacity="0.7"/>
+            <!-- Two plants -->
+            <rect x="18" y="133" width="14" height="22" fill="#2a1c0a" rx="2"/>
+            <ellipse cx="25" cy="131" rx="11" ry="8" fill="#1a5c2a"/>
+            <rect x="220" y="130" width="16" height="25" fill="#2a1c0a" rx="2"/>
+            <ellipse cx="228" cy="128" rx="14" ry="10" fill="#1e6b30"/>
+            <ellipse cx="221" cy="122" rx="10" ry="7" fill="#236b2a"/>
+          </svg>
+        </div>
+        <div class="mockup-info">
+          <div class="mockup-size">6ft Shade Sail</div>
+          <div class="mockup-desc">Perfect for medium balconies &amp; outdoor seating areas. Up to 9m² coverage.</div>
+        </div>
+      </div>
+
+      <!-- 9ft -->
+      <div class="mockup-card">
+        <div class="mockup-visual">
+          <svg class="balcony-scene" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="200" fill="#1a3d28"/>
+            <rect x="0" y="90" width="25" height="110" fill="#0f2318" opacity="0.5"/>
+            <rect x="255" y="85" width="25" height="115" fill="#0f2318" opacity="0.5"/>
+            <rect x="0" y="160" width="280" height="40" fill="#1e1408"/>
+            <rect x="0" y="155" width="280" height="8" fill="#2a1c0a"/>
+            <rect x="6" y="100" width="4" height="58" fill="#3a2a10" rx="1"/>
+            <rect x="270" y="100" width="4" height="58" fill="#3a2a10" rx="1"/>
+            <rect x="6" y="100" width="268" height="5" fill="#4a3818" rx="2"/>
+            <rect x="6" y="122" width="268" height="3" fill="#4a3818" rx="1" opacity="0.6"/>
+            <!-- Large 9ft shade covers most balcony -->
+            <polygon points="6,14 274,14 268,95 12,95" fill="#a7d28c" opacity="0.88"/>
+            <polygon points="6,14 274,14 268,95 12,95" fill="none" stroke="#7ab85e" stroke-width="1.5"/>
+            <line x1="6" y1="14" x2="8" y2="103" stroke="#7ab85e" stroke-width="1" opacity="0.5"/>
+            <line x1="274" y1="14" x2="272" y2="103" stroke="#7ab85e" stroke-width="1" opacity="0.5"/>
+            <circle cx="90" cy="8" r="4" fill="#4a3818"/>
+            <circle cx="190" cy="8" r="4" fill="#4a3818"/>
+            <line x1="90" y1="8" x2="90" y2="14" stroke="#7ab85e" stroke-width="1.5" opacity="0.7"/>
+            <line x1="190" y1="8" x2="190" y2="14" stroke="#7ab85e" stroke-width="1.5" opacity="0.7"/>
+            <!-- Chair silhouette -->
+            <rect x="100" y="130" width="40" height="5" fill="#2a1c0a" rx="1"/>
+            <rect x="108" y="135" width="5" height="18" fill="#2a1c0a" rx="1"/>
+            <rect x="127" y="135" width="5" height="18" fill="#2a1c0a" rx="1"/>
+            <rect x="106" y="112" width="28" height="20" fill="#2a1c0a" rx="2"/>
+            <!-- Plants both sides -->
+            <rect x="16" y="130" width="14" height="25" fill="#2a1c0a" rx="2"/>
+            <ellipse cx="23" cy="128" rx="12" ry="9" fill="#1a5c2a"/>
+            <ellipse cx="17" cy="122" rx="9" ry="6" fill="#1e6b30"/>
+            <rect x="224" y="130" width="14" height="25" fill="#2a1c0a" rx="2"/>
+            <ellipse cx="231" cy="128" rx="12" ry="9" fill="#1a5c2a"/>
+            <ellipse cx="237" cy="122" rx="9" ry="6" fill="#236b2a"/>
+          </svg>
+        </div>
+        <div class="mockup-info">
+          <div class="mockup-size">9ft Shade Sail</div>
+          <div class="mockup-desc">Maximum coverage for large terraces &amp; entertainment spaces. Up to 16m².</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing">
+    <p class="section-label">Transparent Pricing</p>
+    <h2 class="section-title">Choose your size</h2>
+    <p class="section-sub">All prices include supply and professional installation.</p>
+
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-size">4ft Sail</div>
+        <div class="price-ideal">Small balcony · Studio</div>
+        <div class="price-amount">KES 8,500</div>
+        <div class="price-deposit">Deposit: KES 2,500</div>
+        <ul class="price-features">
+          <li>UV-resistant fabric</li>
+          <li>Up to 4m² coverage</li>
+          <li>Stainless steel fittings</li>
+          <li>Same-week install</li>
+        </ul>
+        <a href="#deposit" class="price-cta">Reserve with Deposit</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="price-size">6ft Sail</div>
+        <div class="price-ideal">Medium balcony · Apartment</div>
+        <div class="price-amount">KES 13,500</div>
+        <div class="price-deposit">Deposit: KES 3,500</div>
+        <ul class="price-features">
+          <li>UV-resistant fabric</li>
+          <li>Up to 9m² coverage</li>
+          <li>Stainless steel fittings</li>
+          <li>Priority installation</li>
+          <li>Free 6-month checkup</li>
+        </ul>
+        <a href="#deposit" class="price-cta">Reserve with Deposit</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-size">9ft Sail</div>
+        <div class="price-ideal">Large terrace · Home</div>
+        <div class="price-amount">KES 22,000</div>
+        <div class="price-deposit">Deposit: KES 5,000</div>
+        <ul class="price-features">
+          <li>UV-resistant fabric</li>
+          <li>Up to 16m² coverage</li>
+          <li>Heavy-duty fittings</li>
+          <li>Priority installation</li>
+          <li>Free 6-month checkup</li>
+        </ul>
+        <a href="#deposit" class="price-cta">Reserve with Deposit</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <p class="section-label">Simple Process</p>
+    <h2 class="section-title">From deposit to shade in 3 steps</h2>
+    <p class="section-sub" style="margin-bottom:40px;">No hassle. No back-and-forth. Just shade.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Pay small deposit</h3>
+        <p>Lock in your spot and your price. Fully deducted from the final cost.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We visit & measure</h3>
+        <p>Our team visits your balcony, takes precise measurements, and confirms the best fit.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Installed in a day</h3>
+        <p>We come back with your shade and install it cleanly. You enjoy it that same evening.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOSIT CTA -->
+  <section class="deposit-section" id="deposit">
+    <div class="deposit-box">
+      <h2>Ready to stay cool this season?</h2>
+      <p>Slots are limited — we only take on a fixed number of installs per week to ensure quality. Secure yours with a small, fully refundable deposit.</p>
+      <div class="deposit-amount">
+        <div class="big">From KES 2,500</div>
+        <div class="small">Deposit · Deducted from your final invoice · Refundable</div>
+      </div>
+      <a href="https://wa.me/254700000000?text=Hi%2C+I'd+like+to+reserve+a+balcony+shade+installation." class="cta-final">
+        Secure My Spot on WhatsApp
+      </a>
+      <div class="guarantee">No spam. No pushy calls. Just a quick confirmation message.</div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Balcony Shade Co. · Nairobi, Kenya
+  </footer>
+
+</div>
